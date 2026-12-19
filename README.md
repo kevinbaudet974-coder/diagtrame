@@ -108,7 +108,31 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-Packs.ps1 -Pack 
 
 ## Captures d'écran
 
-Les futures captures d'écran de l'interface (Cockpit Poste & Diag, Audit Conformité CIS/ANSSI, Topologie 3D, Rapport NIST CSF 2.0) seront ajoutées dans le dossier [`docs/`](docs/).
+## Captures d'écran
+
+### 1. Cockpit Poste & Diagnostic
+Vue synthétique de l'état matériel/système, maintenance guidée en 7 étapes, état des périphériques et lancement d'audit PME.
+![Cockpit Poste & Diagnostic](docs/diagtrame%20(5).png)
+
+### 2. Topologie matérielle 3D (Inspecteur Composants)
+Représentation 3D interactive de la machine (Carte Mère/OS, CPU, RAM, Stockage SMART, Réseau et Services critiques).
+![Architecture PC 3D](docs/diagtrame%20(3).png)
+
+### 3. Audit Sécurité, Conformité CIS / ANSSI & Active Directory
+Moteur déclaratif lecture seule (CIS L1, ANSSI, MITRE ATT&CK), chasse Sigma, parc LAN 3D, Active Directory et remédiation GPO.
+![Audit Conformité CIS / ANSSI](docs/diagtrame%20(6).png)
+
+### 4. Système & Pilotes — Chaîne des services critiques
+Graphe de dépendances en temps réel (`RpcSs` → `Dhcp`, `Dnscache`, `wuauserv`, `bits`, `Spooler`, `Winmgmt`) avec relance ciblée.
+![Chaîne des services critiques](docs/diagtrame%20(1).png)
+
+### 5. Moteur IA local & Sondes Matériel / Cybersécurité
+Pilotage du moteur LLM local (`llama-server.exe`) et sondes rapides (S.M.A.R.T., clé OEM, pare-feu, BitLocker, SMBv1, admins locaux).
+![Moteur IA local et sondes cybersécurité](docs/diagtrame%20(4).png)
+
+### 6. Rapport d'intervention (NIST CSF 2.0 & SHA-256)
+Consolidation multi-modules, choix du profil destinataire (Client / Technique / Complet), synthèse IA et chasse Sigma `.evtx`.
+![Rapport d'intervention](docs/diagtrame%20(2).png)
 
 ---
 
