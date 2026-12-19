@@ -1,0 +1,294 @@
+{
+    "role":  "pare_feu",
+    "version":  "1.0",
+    "description":  "Pare-feu (FortiGate, pfSense) - inspire des CIS Benchmarks",
+    "avertissement":  "Baseline inspiree des CIS Benchmarks (non officielle) : a adapter au contexte du client.",
+    "regles":  [
+                   {
+                       "id":  "NET-PWD-01",
+                       "categorie":  "Mots de passe",
+                       "titre":  "Mots de passe stockes de facon chiffree/hachee",
+                       "criticite":  "Haute",
+                       "recommandation":  "Activer le chiffrement des mots de passe (Cisco : service password-encryption) et ne jamais laisser de mot de passe en clair dans la configuration.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*service password-encryption\\b"
+                                                   },
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?m)^\\s*set (password|passwd) (?!ENC\\b)\\S+"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "absent",
+                                                         "pattern":  "<password>[^<\\s]+</password>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-ACC-01",
+                       "categorie":  "Acces d'administration",
+                       "titre":  "Telnet desactive",
+                       "criticite":  "Critique",
+                       "recommandation":  "Desactiver Telnet (Cisco : transport input ssh ; HP : no telnet-server ; FortiGate : retirer telnet de allowaccess) et utiliser SSH.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "absent",
+                                                       "pattern":  "(?mi)^\\s*transport input\\s+(all\\b|[^\\n]*\\btelnet\\b)"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "absent",
+                                                    "pattern":  "(?m)^\\s*telnet-server\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?m)^\\s*set allowaccess[^\\n]*\\btelnet\\b"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-ACC-02",
+                       "categorie":  "Acces d'administration",
+                       "titre":  "Administration HTTP (non chiffree) desactivee",
+                       "criticite":  "Haute",
+                       "recommandation":  "Desactiver l'interface web en clair (Cisco : no ip http server ; HP : web-management ssl uniquement ; FortiGate/pfSense : HTTPS uniquement).",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "absent",
+                                                       "pattern":  "(?m)^\\s*ip http server\\b"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "absent",
+                                                    "pattern":  "(?m)^\\s*web-management\\s+plaintext\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?m)^\\s*set allowaccess[^\\n]*\\bhttp\\b"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "absent",
+                                                         "pattern":  "(?s)<webgui>(?:(?!</webgui>).)*?<protocol>http</protocol>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-ACC-03",
+                       "categorie":  "Acces d'administration",
+                       "titre":  "SSH version 2 uniquement",
+                       "criticite":  "Haute",
+                       "recommandation":  "Activer SSH et forcer la version 2 (Cisco : ip ssh version 2 ; FortiGate : ne pas activer admin-ssh-v1).",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*ip ssh version 2\\b"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*ip ssh\\s*$"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?m)^\\s*set admin-ssh-v1 enable\\b"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-SNMP-01",
+                       "categorie":  "SNMP",
+                       "titre":  "Pas de communaute SNMP par defaut (public/private)",
+                       "criticite":  "Critique",
+                       "recommandation":  "Supprimer les communautes 'public' et 'private' ; preferer SNMPv3 avec authentification et chiffrement.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "absent",
+                                                       "pattern":  "(?mi)^\\s*snmp-server community\\s+\"?(public|private)\\b"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "absent",
+                                                    "pattern":  "(?mi)^\\s*snmp-server community\\s+\"?(public|private)\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?is)config system snmp community.*?set name \"?(public|private)\"?\\s"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "absent",
+                                                         "pattern":  "(?i)<rocommunity>(public|private)</rocommunity>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-SNMP-02",
+                       "categorie":  "SNMP",
+                       "titre":  "SNMPv3 configure (authentification + chiffrement)",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Configurer SNMPv3 (groupe/utilisateur auth+priv) a la place de SNMP v1/v2c.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*snmp-server (group\\s+\\S+\\s+v3\\s+(auth|priv)|user\\s+\\S+\\s+\\S+\\s+v3)"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*snmpv3\\s+(enable|user)\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*config system snmp user\\b"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-NTP-01",
+                       "categorie":  "Journalisation",
+                       "titre":  "Synchronisation horaire NTP configuree",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Declarer au moins un serveur NTP fiable pour garantir la coherence des journaux.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*ntp server\\s+\\S+"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*(sntp server|timesync ntp)\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*config system ntp\\b"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "present",
+                                                         "pattern":  "<timeservers>[^<\\s]+</timeservers>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-LOG-01",
+                       "categorie":  "Journalisation",
+                       "titre":  "Journalisation vers un serveur syslog distant",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Envoyer les journaux vers un serveur syslog/SIEM central.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*logging (host\\s+)?(\\d{1,3}(\\.\\d{1,3}){3}|\\S+\\.\\S+)"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*logging\\s+\\d{1,3}(\\.\\d{1,3}){3}"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?s)config log (syslogd|fortianalyzer)\\d? setting\\s.*?set status enable"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "present",
+                                                         "pattern":  "<remoteserver>[^<\\s]+</remoteserver>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-BAN-01",
+                       "categorie":  "Durcissement",
+                       "titre":  "Banniere d'avertissement legal",
+                       "criticite":  "Basse",
+                       "recommandation":  "Configurer une banniere d'avertissement avant authentification.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*banner (login|motd)\\b"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*banner motd\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*set pre-login-banner enable\\b"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-AAA-01",
+                       "categorie":  "Authentification",
+                       "titre":  "Authentification centralisee (AAA / RADIUS / TACACS+ / LDAP)",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Centraliser l'authentification des administrateurs (AAA) avec journalisation des acces.",
+                       "controles":  {
+                                         "cisco":  {
+                                                       "mode":  "present",
+                                                       "pattern":  "(?m)^\\s*aaa new-model\\b"
+                                                   },
+                                         "hp":  {
+                                                    "mode":  "present",
+                                                    "pattern":  "(?m)^\\s*aaa authentication\\b"
+                                                },
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*config user (radius|ldap|tacacs\\+)\\b"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "present",
+                                                         "pattern":  "<authserver>"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-FW-01",
+                       "categorie":  "Filtrage",
+                       "titre":  "Aucune regle 'any -> any' autorisant tout le trafic",
+                       "criticite":  "Critique",
+                       "recommandation":  "Remplacer les regles trop permissives par des regles specifiques (source, destination, service) selon le moindre privilege.",
+                       "controles":  {
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?s)\\bedit\\s+\\d+\\s*\\n(?=(?:(?!\\bnext\\b).)*?set srcaddr \"all\")(?=(?:(?!\\bnext\\b).)*?set dstaddr \"all\")(?=(?:(?!\\bnext\\b).)*?set action accept)(?=(?:(?!\\bnext\\b).)*?set service \"ALL\")"
+                                                       },
+                                         "pfsense":  {
+                                                         "mode":  "absent",
+                                                         "pattern":  "(?s)<rule>(?=(?:(?!</rule>).)*?<type>pass</type>)(?=(?:(?!</rule>).)*?<source>\\s*<any\\s*/>)(?=(?:(?!</rule>).)*?<destination>\\s*<any\\s*/>)"
+                                                     }
+                                     }
+                   },
+                   {
+                       "id":  "NET-FW-02",
+                       "categorie":  "Acces d'administration",
+                       "titre":  "Comptes administrateurs limites par hotes de confiance (trusthost)",
+                       "criticite":  "Haute",
+                       "recommandation":  "Definir 'set trusthost1' sur chaque compte administrateur pour limiter les sources autorisees.",
+                       "controles":  {
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*set trusthost1\\s"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-FW-03",
+                       "categorie":  "Filtrage",
+                       "titre":  "Journalisation du trafic non desactivee sur les politiques",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Activer 'set logtraffic all' (ou utm) sur les politiques de filtrage.",
+                       "controles":  {
+                                         "fortigate":  {
+                                                           "mode":  "absent",
+                                                           "pattern":  "(?m)^\\s*set logtraffic disable\\b"
+                                                       }
+                                     }
+                   },
+                   {
+                       "id":  "NET-FW-04",
+                       "categorie":  "Durcissement",
+                       "titre":  "Chiffrement fort impose (strong-crypto)",
+                       "criticite":  "Moyenne",
+                       "recommandation":  "Activer 'set strong-crypto enable' dans config system global.",
+                       "controles":  {
+                                         "fortigate":  {
+                                                           "mode":  "present",
+                                                           "pattern":  "(?m)^\\s*set strong-crypto enable\\b"
+                                                       }
+                                     }
+                   }
+               ]
+}

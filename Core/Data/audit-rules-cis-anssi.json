@@ -1,0 +1,828 @@
+[
+  {
+    "Id": "DBX-PST-001",
+    "Domaine": "Poste",
+    "Titre": "Protection processus LSASS (RunAsPPL)",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1003.001",
+    "Severite": "Critique",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "RunAsPPL",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": ">=1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RunAsPPL' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RunAsPPL' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-002",
+    "Domaine": "Poste",
+    "Titre": "Contrôle de compte utilisateur (UAC EnableLUA) activé",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1548.002",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "Name": "EnableLUA",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'EnableLUA' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'EnableLUA' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-003",
+    "Domaine": "Poste",
+    "Titre": "UAC — Demande de consentement pour les administrateurs",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1548.002",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "Name": "ConsentPromptBehaviorAdmin",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "in:1,2,5",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'ConsentPromptBehaviorAdmin' -Type DWord -Value 2",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'ConsentPromptBehaviorAdmin' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-004",
+    "Domaine": "Poste",
+    "Titre": "UAC — Basculement sur le bureau sécurisé actif",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1548.002",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "Name": "PromptOnSecureDesktop",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'PromptOnSecureDesktop' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'PromptOnSecureDesktop' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-005",
+    "Domaine": "Poste",
+    "Titre": "Exécution automatique (AutoRun / AutoPlay) désactivée",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1091",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "Name": "NoDriveTypeAutoRun",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "255",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Name 'NoDriveTypeAutoRun' -Type DWord -Value 255",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Name 'NoDriveTypeAutoRun' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-006",
+    "Domaine": "Poste",
+    "Titre": "PowerShell ScriptBlock Logging (Event ID 4104) activé",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1059.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+      "Name": "EnableScriptBlockLogging",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -Name 'EnableScriptBlockLogging' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -Name 'EnableScriptBlockLogging' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-007",
+    "Domaine": "Poste",
+    "Titre": "PowerShell Module Logging activé",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1059.001",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging",
+      "Name": "EnableModuleLogging",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging' -Name 'EnableModuleLogging' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging' -Name 'EnableModuleLogging' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-008",
+    "Domaine": "Poste",
+    "Titre": "Journalisation de la ligne de commande (Event 4688)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1059",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit",
+      "Name": "ProcessCreationIncludeCmdLine_Enabled",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit' -Name 'ProcessCreationIncludeCmdLine_Enabled' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit' -Name 'ProcessCreationIncludeCmdLine_Enabled' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-009",
+    "Domaine": "Poste",
+    "Titre": "Service Print Spooler désactivé sur poste sans impression locale",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1068",
+    "Severite": "Moyenne",
+    "ImpactMetier": "A verifier",
+    "RequiresAdmin": false,
+    "TestType": "Service",
+    "Target": {
+      "Name": "Spooler",
+      "Check": "StartType"
+    },
+    "Expected": "Disabled",
+    "RemediationCmd": "Stop-Service -Name 'Spooler' -Force -ErrorAction SilentlyContinue; Set-Service -Name 'Spooler' -StartupType Disabled",
+    "RollbackCmd": "Set-Service -Name 'Spooler' -StartupType {{PreviousValue}}; Start-Service -Name 'Spooler' -ErrorAction SilentlyContinue"
+  },
+  {
+    "Id": "DBX-PST-010",
+    "Domaine": "Poste",
+    "Titre": "Windows Script Host (WSH) désactivé",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1059.005",
+    "Severite": "Moyenne",
+    "ImpactMetier": "A verifier",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings",
+      "Name": "Enabled",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "0",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings' -Name 'Enabled' -Type DWord -Value 0",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings' -Name 'Enabled' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-011",
+    "Domaine": "Poste",
+    "Titre": "Windows Defender SmartScreen activé",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1204.002",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "Name": "EnableSmartScreen",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Name 'EnableSmartScreen' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Name 'EnableSmartScreen' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-PST-012",
+    "Domaine": "Poste",
+    "Titre": "Intégrité de la mémoire noyau (HVCI) activée",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1014",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+      "Name": "Enabled",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity' -Name 'Enabled' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity' -Name 'Enabled' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-001",
+    "Domaine": "Reseau",
+    "Titre": "Protocole SMBv1 désactivé côté serveur",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1210",
+    "Severite": "Critique",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+      "Name": "SMB1",
+      "ValueType": "DWord",
+      "MissingBehavior": "Pass"
+    },
+    "Expected": "0",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name 'SMB1' -Type DWord -Value 0",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name 'SMB1' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-002",
+    "Domaine": "Reseau",
+    "Titre": "Signature SMB exigée côté serveur",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1557.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+      "Name": "RequireSecuritySignature",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name 'RequireSecuritySignature' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name 'RequireSecuritySignature' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-003",
+    "Domaine": "Reseau",
+    "Titre": "Signature SMB exigée côté client",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1557.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "Name": "RequireSecuritySignature",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters' -Name 'RequireSecuritySignature' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters' -Name 'RequireSecuritySignature' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-004",
+    "Domaine": "Reseau",
+    "Titre": "Pare-feu Windows activé — Profil Domaine",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.004",
+    "Severite": "Critique",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Firewall",
+    "Target": {
+      "Profile": "Domain"
+    },
+    "Expected": "Enabled",
+    "RemediationCmd": "Set-NetFirewallProfile -Profile Domain -Enabled True",
+    "RollbackCmd": "Set-NetFirewallProfile -Profile Domain -Enabled {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-005",
+    "Domaine": "Reseau",
+    "Titre": "Pare-feu Windows activé — Profil Privé",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.004",
+    "Severite": "Critique",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Firewall",
+    "Target": {
+      "Profile": "Private"
+    },
+    "Expected": "Enabled",
+    "RemediationCmd": "Set-NetFirewallProfile -Profile Private -Enabled True",
+    "RollbackCmd": "Set-NetFirewallProfile -Profile Private -Enabled {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-006",
+    "Domaine": "Reseau",
+    "Titre": "Pare-feu Windows activé — Profil Public",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.004",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Firewall",
+    "Target": {
+      "Profile": "Public"
+    },
+    "Expected": "Enabled",
+    "RemediationCmd": "Set-NetFirewallProfile -Profile Public -Enabled True",
+    "RollbackCmd": "Set-NetFirewallProfile -Profile Public -Enabled {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-007",
+    "Domaine": "Reseau",
+    "Titre": "Résolution de noms multicast LLMNR désactivée",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1557.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+      "Name": "EnableMulticast",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "0",
+    "RemediationCmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient' -Name 'EnableMulticast' -Type DWord -Value 0",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient' -Name 'EnableMulticast' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-008",
+    "Domaine": "Reseau",
+    "Titre": "NetBIOS sur TCP/IP désactivé sur les interfaces réseau",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1557.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "A verifier",
+    "RequiresAdmin": false,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "NetBiosDisabled"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces' | ForEach-Object { Set-ItemProperty -Path $_.PSPath -Name 'NetbiosOptions' -Type DWord -Value 2 }",
+    "RollbackCmd": "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces' | ForEach-Object { Set-ItemProperty -Path $_.PSPath -Name 'NetbiosOptions' -Type DWord -Value 0 }"
+  },
+  {
+    "Id": "DBX-NET-009",
+    "Domaine": "Reseau",
+    "Titre": "Bureau à distance (RDP) — Authentification NLA exigée",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1021.001",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+      "Name": "UserAuthentication",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name 'UserAuthentication' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name 'UserAuthentication' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-010",
+    "Domaine": "Reseau",
+    "Titre": "Bureau à distance (RDP) — Niveau de chiffrement élevé",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1021.001",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+      "Name": "MinEncryptionLevel",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": ">=3",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name 'MinEncryptionLevel' -Type DWord -Value 3",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name 'MinEncryptionLevel' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-NET-011",
+    "Domaine": "Reseau",
+    "Titre": "Service WinRM désactivé si administration distante non utilisée",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1021.006",
+    "Severite": "Faible",
+    "ImpactMetier": "A verifier",
+    "RequiresAdmin": false,
+    "TestType": "Service",
+    "Target": {
+      "Name": "WinRM",
+      "Check": "StartType"
+    },
+    "Expected": "Disabled",
+    "RemediationCmd": "Stop-Service -Name 'WinRM' -Force -ErrorAction SilentlyContinue; Set-Service -Name 'WinRM' -StartupType Disabled",
+    "RollbackCmd": "Set-Service -Name 'WinRM' -StartupType {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-001",
+    "Domaine": "Identite",
+    "Titre": "WDigest — Stockage des mots de passe en clair désactivé",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1003.001",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest",
+      "Name": "UseLogonCredential",
+      "ValueType": "DWord",
+      "MissingBehavior": "Pass"
+    },
+    "Expected": "0",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest' -Name 'UseLogonCredential' -Type DWord -Value 0",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest' -Name 'UseLogonCredential' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-002",
+    "Domaine": "Identite",
+    "Titre": "Compte Invité intégré (RID 501) désactivé",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1078.003",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "GuestAccountDisabled"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Get-LocalUser | Where-Object { $_.SID.Value -like '*-501' } | Disable-LocalUser",
+    "RollbackCmd": "Get-LocalUser | Where-Object { $_.SID.Value -like '*-501' } | Enable-LocalUser"
+  },
+  {
+    "Id": "DBX-IDN-003",
+    "Domaine": "Identite",
+    "Titre": "Compte Administrateur intégré (RID 500) désactivé ou renommé",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1078.003",
+    "Severite": "Elevee",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "BuiltinAdminHardened"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Get-LocalUser | Where-Object { $_.SID.Value -like '*-500' } | Disable-LocalUser",
+    "RollbackCmd": "Get-LocalUser | Where-Object { $_.SID.Value -like '*-500' } | Enable-LocalUser"
+  },
+  {
+    "Id": "DBX-IDN-004",
+    "Domaine": "Identite",
+    "Titre": "Niveau d'authentification NTLMv2 exigé (LmCompatibilityLevel >= 5)",
+    "Referentiel": "ANSSI BP-028",
+    "MitreId": "T1550.002",
+    "Severite": "Elevee",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "LmCompatibilityLevel",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": ">=5",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'LmCompatibilityLevel' -Type DWord -Value 5",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'LmCompatibilityLevel' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-005",
+    "Domaine": "Identite",
+    "Titre": "Interdiction du stockage des empreintes LAN Manager (NoLMHash)",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1003.002",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "NoLMHash",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'NoLMHash' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'NoLMHash' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-006",
+    "Domaine": "Identite",
+    "Titre": "Blocage de l'énumération anonyme des comptes SAM",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1087.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "RestrictAnonymousSAM",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RestrictAnonymousSAM' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RestrictAnonymousSAM' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-007",
+    "Domaine": "Identite",
+    "Titre": "Blocage de l'énumération anonyme des partages et comptes",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1135",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "RestrictAnonymous",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RestrictAnonymous' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'RestrictAnonymous' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-008",
+    "Domaine": "Identite",
+    "Titre": "Mots de passe vides restreints à l'ouverture de session console",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1110.001",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "Name": "LimitBlankPasswordUse",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'LimitBlankPasswordUse' -Type DWord -Value 1",
+    "RollbackCmd": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'LimitBlankPasswordUse' -Type DWord -Value {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-009",
+    "Domaine": "Identite",
+    "Titre": "Effectif du groupe Administrateurs locaux maîtrisé (<= 3 membres)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1098",
+    "Severite": "Elevee",
+    "ImpactMetier": "A verifier",
+    "RequiresAdmin": false,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "LocalAdminsCountMax",
+      "MaxCount": 3
+    },
+    "Expected": "<=3",
+    "RemediationCmd": "Write-Output 'Action manuelle requise : auditer Get-LocalGroupMember Administrateurs et retirer les comptes superflus.'",
+    "RollbackCmd": "Write-Output 'Action manuelle : restaurer les appartenances precedentes du groupe Administrateurs si necessaire ({{PreviousValue}}).'"
+  },
+  {
+    "Id": "DBX-IDN-010",
+    "Domaine": "Identite",
+    "Titre": "Longueur minimale des mots de passe locaux (>= 12 caractères)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1110",
+    "Severite": "Elevee",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": true,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "PasswordMinLength"
+    },
+    "Expected": ">=12",
+    "RemediationCmd": "net accounts /minpwlen:12",
+    "RollbackCmd": "net accounts /minpwlen:{{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-IDN-011",
+    "Domaine": "Identite",
+    "Titre": "Verrouillage de compte après échecs de connexion configuré",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1110.001",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": true,
+    "TestType": "LocalPolicy",
+    "Target": {
+      "Policy": "LockoutThreshold"
+    },
+    "Expected": "1..5",
+    "RemediationCmd": "net accounts /lockoutthreshold:5 /lockoutduration:15 /lockoutwindow:15",
+    "RollbackCmd": "net accounts /lockoutthreshold:{{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-RES-001",
+    "Domaine": "Resilience",
+    "Titre": "Microsoft Defender — Protection en temps réel activée",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.001",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Defender",
+    "Target": {
+      "Property": "RealTimeProtectionEnabled"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Set-MpPreference -DisableRealtimeMonitoring $false",
+    "RollbackCmd": "Set-MpPreference -DisableRealtimeMonitoring $true"
+  },
+  {
+    "Id": "DBX-RES-002",
+    "Domaine": "Resilience",
+    "Titre": "Microsoft Defender — Surveillance comportementale active",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Defender",
+    "Target": {
+      "Property": "BehaviorMonitorEnabled"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Set-MpPreference -DisableBehaviorMonitoring $false",
+    "RollbackCmd": "Set-MpPreference -DisableBehaviorMonitoring $true"
+  },
+  {
+    "Id": "DBX-RES-003",
+    "Domaine": "Resilience",
+    "Titre": "Microsoft Defender — Analyse des téléchargements (IOAV) active",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1204.002",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Defender",
+    "Target": {
+      "Property": "IoavProtectionEnabled"
+    },
+    "Expected": "true",
+    "RemediationCmd": "Set-MpPreference -DisableIOAVProtection $false",
+    "RollbackCmd": "Set-MpPreference -DisableIOAVProtection $true"
+  },
+  {
+    "Id": "DBX-RES-004",
+    "Domaine": "Resilience",
+    "Titre": "Microsoft Defender — Protection PUA (applications indésirables)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1204",
+    "Severite": "Faible",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": true,
+    "TestType": "Defender",
+    "Target": {
+      "Property": "PUAProtection"
+    },
+    "Expected": "1",
+    "RemediationCmd": "Set-MpPreference -PUAProtection Enabled",
+    "RollbackCmd": "Set-MpPreference -PUAProtection {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-RES-005",
+    "Domaine": "Resilience",
+    "Titre": "Microsoft Defender — Signatures antivirus à jour (<= 7 jours)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1562.001",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Defender",
+    "Target": {
+      "Property": "AntivirusSignatureAge"
+    },
+    "Expected": "<=7",
+    "RemediationCmd": "Update-MpSignature",
+    "RollbackCmd": "Write-Output 'Aucune restauration necessaire pour une mise a jour de signatures antivirus.'"
+  },
+  {
+    "Id": "DBX-RES-006",
+    "Domaine": "Resilience",
+    "Titre": "Chiffrement BitLocker actif sur le volume système (C:)",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1486",
+    "Severite": "Critique",
+    "ImpactMetier": "Faible",
+    "RequiresAdmin": true,
+    "TestType": "BitLocker",
+    "Target": {
+      "MountPoint": "C:"
+    },
+    "Expected": "On",
+    "RemediationCmd": "Write-Output 'Activer BitLocker manuellement avec sauvegarde de la cle de recuperation (AD/Entra/coffre) : Enable-BitLocker -MountPoint C: -TpmProtector -UsedSpaceOnly'",
+    "RollbackCmd": "Write-Output 'Suspension temporaire possible via : Suspend-BitLocker -MountPoint C: -RebootCount 1'"
+  },
+  {
+    "Id": "DBX-RES-007",
+    "Domaine": "Resilience",
+    "Titre": "Service Windows Update (wuauserv) actif ou manuel",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1190",
+    "Severite": "Elevee",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Service",
+    "Target": {
+      "Name": "wuauserv",
+      "Check": "StartType"
+    },
+    "Expected": "!=Disabled",
+    "RemediationCmd": "Set-Service -Name 'wuauserv' -StartupType Manual; Start-Service -Name 'wuauserv' -ErrorAction SilentlyContinue",
+    "RollbackCmd": "Set-Service -Name 'wuauserv' -StartupType {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-RES-008",
+    "Domaine": "Resilience",
+    "Titre": "Service Journal d'événements Windows (EventLog) en cours d'exécution",
+    "Referentiel": "CIS L1",
+    "MitreId": "T1562.002",
+    "Severite": "Critique",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Service",
+    "Target": {
+      "Name": "EventLog",
+      "Check": "Status"
+    },
+    "Expected": "Running",
+    "RemediationCmd": "Set-Service -Name 'EventLog' -StartupType Automatic; Start-Service -Name 'EventLog'",
+    "RollbackCmd": "Set-Service -Name 'EventLog' -StartupType {{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-RES-009",
+    "Domaine": "Resilience",
+    "Titre": "Taille maximale du journal Sécurité >= 64 Mo",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1070.001",
+    "Severite": "Moyenne",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": true,
+    "TestType": "Registry",
+    "Target": {
+      "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\EventLog\\Security",
+      "Name": "MaxSize",
+      "ValueType": "DWord",
+      "MissingBehavior": "Fail"
+    },
+    "Expected": ">=67108864",
+    "RemediationCmd": "wevtutil sl Security /ms:67108864",
+    "RollbackCmd": "wevtutil sl Security /ms:{{PreviousValue}}"
+  },
+  {
+    "Id": "DBX-RES-010",
+    "Domaine": "Resilience",
+    "Titre": "Service Cliché instantané des volumes (VSS) non désactivé",
+    "Referentiel": "ANSSI Hygiène",
+    "MitreId": "T1490",
+    "Severite": "Faible",
+    "ImpactMetier": "Nul",
+    "RequiresAdmin": false,
+    "TestType": "Service",
+    "Target": {
+      "Name": "VSS",
+      "Check": "StartType"
+    },
+    "Expected": "!=Disabled",
+    "RemediationCmd": "Set-Service -Name 'VSS' -StartupType Manual",
+    "RollbackCmd": "Set-Service -Name 'VSS' -StartupType {{PreviousValue}}"
+  }
+]

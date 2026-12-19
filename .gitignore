@@ -1,0 +1,20 @@
+# Dossiers lourds, generes ou locaux (ecartes de la vitrine publique)
+_Archives/
+_Build/
+_Drivers/
+_IA/
+_Logs/
+Clients/
+Dist/
+Exports/
+Packs/
+Rapports/
+
+# Fichiers temporaires, binaires, secrets et systeme
+*.log
+*.tmp
+*.exe
+*.zip
+*.backup.ps1
+.env
+Thumbs.db
